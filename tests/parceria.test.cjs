@@ -8,11 +8,11 @@ const catalogo = globalThis.DIGI_CATALOGO;
 const teste = globalThis.DIGI_TESTE;
 const respostas = teste.questoes.map(q => [q.opcoes[0][0]]);
 
-test("as 228 formas têm identificadores, fontes e pistas válidas", () => {
-  assert.equal(catalogo.length, 228);
-  assert.equal(new Set(catalogo.map(d => d.id)).size, 228);
-  assert.equal(new Set(catalogo.map(d => d.nome)).size, 228);
-  const grupos = { reference: 0, documentado: 0, misto: 0, appmon: 0, appmon_registro: 0 };
+test("as 226 formas têm identificadores, fontes e pistas válidas", () => {
+  assert.equal(catalogo.length, 226);
+  assert.equal(new Set(catalogo.map(d => d.id)).size, 226);
+  assert.equal(new Set(catalogo.map(d => d.nome)).size, 226);
+  const grupos = { reference: 0, documentado: 0, misto: 0, appmon: 0 };
   for (const d of catalogo) {
     grupos[d.base]++;
     assert.match(d.id, /^[a-z0-9-]+$/);
@@ -22,10 +22,10 @@ test("as 228 formas têm identificadores, fontes e pistas válidas", () => {
     assert.ok(d.afinidades.every(k => Object.hasOwn(teste.afinidades, k)));
     assert.ok(d.perfil.length > 20);
   }
-  assert.deepEqual(grupos, { reference: 141, documentado: 8, misto: 2, appmon: 75, appmon_registro: 2 });
+  assert.deepEqual(grupos, { reference: 141, documentado: 8, misto: 2, appmon: 75 });
 });
 
-test("cada uma das 228 formas pode alcançar o primeiro lugar pelas dez respostas", () => {
+test("cada uma das 226 formas pode alcançar o primeiro lugar pelas dez respostas", () => {
   const cobertas = new Set();
   const principais = new Set();
   const casos = fs.readFileSync(path.join(__dirname, "respostas-de-cobertura.txt"), "utf8").trim().split("\n");
@@ -136,7 +136,7 @@ test("cada modo tem os mesmos resultados do respectivo grupo, com três alternat
   for (const grupo of geral) {
     const unico=teste.resultados(catalogo,invertidas,grupo.grupo);
     assert.deepEqual(unico,[grupo]);
-    assert.equal(grupo.ordem.length,grupo.grupo==="appmon"?77:151);
+    assert.equal(grupo.ordem.length,grupo.grupo==="appmon"?75:151);
     assert.equal(grupo.principal.posicao,1);
     assert.equal(grupo.alternativas.length,3);
     assert.deepEqual(grupo.alternativas,grupo.ordem.filter(r=>r.d.id!==grupo.principal.d.id).slice(0,3));
@@ -163,5 +163,6 @@ test("o catálogo distingue portadores naturais, variantes e espécies homônima
   for (const id of ids) assert.doesNotMatch(id, /-x-antibody$|^dot-|^shoutmon-|^sistermon-|^appmon-(tapmon|flickmon|swipemon)/);
   assert.ok(catalogo.every(d => !d.alias));
   assert.equal(catalogo.filter(d => !d.arte && d.proposta).length, 8);
-  assert.deepEqual(catalogo.filter(d => !d.arte && !d.proposta).map(d => d.id), ["appmon-gugumon","appmon-jumpplusmon"]);
+  assert.ok(catalogo.every(d => d.arte || d.proposta?.arte));
+  for (const id of ["appmon-gugumon", "appmon-jumpplusmon"]) assert.ok(!ids.has(id), id);
 });

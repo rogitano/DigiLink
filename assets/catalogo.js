@@ -1543,27 +1543,6 @@ globalThis.DIGI_CATALOGO = [
     "extra": null
   },
   {
-    "id": "appmon-gugumon",
-    "nome": "Gugumon",
-    "wiki": "https://wikimon.net/Gugumon",
-    "book": null,
-    "arte": null,
-    "base": "appmon_registro",
-    "perfil": "Nos dados do brinquedo Appli Drive, aparece associado a um aplicativo de busca e ao atributo Social. Seu chip ficou sem lançamento comercial.",
-    "sinais": [
-      "explorar",
-      "acompanhar"
-    ],
-    "afinidades": [
-      "misterio",
-      "maquina"
-    ],
-    "extra": {
-      "nome": "Appli Drive",
-      "url": "https://wikimon.net/Appli_Drive"
-    }
-  },
-  {
     "id": "guilmon",
     "nome": "Guilmon",
     "perfil": "Carrega no peito a marca Digital Hazard. O mesmo poder capaz de causar grande destruição pode servir para proteger o Mundo Digital.",
@@ -1870,26 +1849,6 @@ globalThis.DIGI_CATALOGO = [
       "misterio"
     ],
     "extra": null
-  },
-  {
-    "id": "appmon-jumpplusmon",
-    "nome": "Jumpplusmon",
-    "wiki": "https://wikimon.net/Jumpplusmon",
-    "book": null,
-    "arte": null,
-    "base": "appmon_registro",
-    "perfil": "O Appli Drive registra este Appmon ligado ao Jump+, o aplicativo de leitura de mangás. Ele pertence ao atributo Entretenimento, e seu chip ficou sem lançamento comercial.",
-    "sinais": [
-      "explorar",
-      "brincar"
-    ],
-    "afinidades": [
-      "arte"
-    ],
-    "extra": {
-      "nome": "Appli Drive",
-      "url": "https://wikimon.net/Appli_Drive"
-    }
   },
   {
     "id": "junkmon",

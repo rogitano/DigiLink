@@ -9,8 +9,7 @@
     reference: "Criança no Reference Book",
     documentado: "Criança em outras obras",
     misto: "Nível varia entre obras",
-    appmon: "Appmon Standard no guia oficial",
-    appmon_registro: "Appmon Standard no Appli Drive"
+    appmon: "Appmon Standard no guia oficial"
   };
   const ehAppmon = d => T.familia(d) === "appmon";
   const numeroAppmon = acervo.filter(ehAppmon).length;
@@ -62,8 +61,8 @@
     const destaques = ["pteromon", "agumon", "lunamon", "dorumon"].map(k=>porId.get(k)).filter(Boolean);
     return `<section class="landing"><div class="wrap hero"><div class="hero-copy">
       <p class="overline">Teste de parceria</p>
-      <h1>Quem é seu<br><em>parceiro</em><br class="last-break"><span class="last-word">Digimon?</span></h1>
-      <p>Primeiro, pense em como você age com seus amigos da vida real. Depois, imagine uma aventura ao lado do seu Digimon ou Appmon. Que parceiro você ia querer por perto quando as coisas apertassem? E quando o dia fosse só de vocês?</p>
+      <h1>Com quem você vai criar um <em>Link?</em></h1>
+      <p>O Mundo Digital se abre diante de você. Descubra quais Digimon e Appmon combinam com o seu jeito e escolha quem vai seguir ao seu lado nessa aventura.</p>
       <div class="actions"><a class="btn" href="#${destino}">${texto}</a>${estado.modo ? '<a class="link" href="#modos">Trocar modo</a>' : '<a class="link" href="#catalogo">Explorar catálogo</a>'}</div>
       <div class="intro-meta"><span>10 perguntas</span><span aria-hidden="true">/</span><span>Cerca de 5 min</span></div></div>
       <figure class="monitor"><div class="monitor-head"><span><i class="screen-indicator" aria-hidden="true"></i>Monitor de campo</span><i class="monitor-vents" aria-hidden="true"></i></div>
@@ -235,24 +234,20 @@
       ${guardado().pista===d.id?'<p class="notice">Você reconheceu esta espécie pela descrição na rodada de pistas.</p>':""}${item?pistas(d):""}</div>${resultado?'<div class="actions"><a class="link" href="#modos">Trocar modo</a><button class="link" data-action="revisar">Revisar respostas</button><button class="link" data-action="reiniciar">Refazer do início</button></div>':""}</section>`;
   }
   function sobre() {
-    return `<article class="wrap page-body docs">${cabecalho("DigiLink","Como funciona o teste","Este é um projeto de fãs em português. Cada obra aparece com o seu próprio contexto.")}
-      <section><h2>Uma parceria tem dois lados</h2><p>As quatro primeiras perguntas mostram como você age perto dos seus amigos da vida real. Nas quatro seguintes, você já está viajando com seu parceiro digital. O que gostaria que ele fizesse quando você sente medo, precisa de ajuda ou tem uma tarde livre? Essas escolhas valem o dobro. Cada espécie tem duas ou três atitudes associadas ao seu perfil. Marcar duas respostas na mesma pergunta divide o peso entre elas.</p>
-      <p>O teste compara a importância relativa de cada atitude nas suas respostas e na ficha da espécie. A primeira pista da ficha tem peso 4, a segunda 3 e a terceira, quando existe, 2. As últimas duas perguntas desempatam por preferências de atividade. Se o empate continuar, as espécies dividem o lugar. Se duas formas dividem o primeiro, a próxima ocupa o terceiro. Dentro de um empate os nomes aparecem em ordem alfabética.</p>
-      <p>Você pode fazer o teste com Digimon, com Appmon ou com os dois. Cada grupo tem uma indicação principal e três alternativas, em ordem de compatibilidade. Em um empate pelo primeiro lugar, as respostas determinam qual dos empatados ganha destaque. Todos mantêm sua posição na comparação completa. Você pode trocar de modo com as mesmas respostas e guardar um parceiro em cada modo.</p></section>
+    return `<article class="wrap page-body docs">${cabecalho("DigiLink","Como funciona o teste","Este é um projeto de fãs em português.")}
       <section><h2>De onde vêm os perfis</h2><p>São ${acervo.length-numeroAppmon} Digimon no estágio Criança e ${numeroAppmon} Appmon de grau Standard (並). Cada ficha usa o nome japonês romanizado e indica a obra ou o guia que documenta a classificação.</p>
-      <p>O catálogo inclui DORUmon, Ryudamon e Shoutmon. As variantes X, as combinações de Shoutmon e as famílias Tapmon, Flickmon e Swipemon ficaram fora da seleção. Gugumon e Jumpplusmon aparecem pelos registros do Appli Drive. As pistas dessas duas fichas vêm das funções dos aplicativos.</p>
       <div class="source-links">${externo("Criança na Wikimon","https://wikimon.net/Category:Child_Level")}${externo("Digimon Reference Book","https://digimon.net/reference/")}${externo("Appmon Zukan","https://digimon.net/appmon/")}${externo("Standard na Wikimon","https://wikimon.net/Category:Standard_Grade")}</div>
       <div class="actions"><a class="link" href="#perguntas">Ler as dez perguntas e alternativas</a><a class="link" href="#imagens">Ver as imagens do catálogo</a></div></section>
       <section id="obras"><h2>As obras por trás do site</h2>
-      <h3>A praia de Digimon Adventure (1999)</h3><p>No episódio 2, as crianças ouvem um telefone tocar e encontram uma fileira de cabines na areia. O fotograma escolhido para a capa retoma essa imagem. A cena aparece por inteiro tanto no celular quanto no computador.</p><div class="source-links">${externo("Episódio 2 na Toei","https://lineup.toei-anim.co.jp/ja/tv/dejimon/episode/2/")}${externo("Resumo na Wikimon","https://wikimon.net/Digimon_Adventure_-_Episode_02")}</div>
+      <h3>A praia de Digimon Adventure (1999)</h3><p>No episódio 2, as crianças ouvem um telefone tocar e encontram uma fileira de cabines na areia. O fotograma escolhido para a capa retoma essa imagem.</p><div class="source-links">${externo("Episódio 2 na Toei","https://lineup.toei-anim.co.jp/ja/tv/dejimon/episode/2/")}${externo("Resumo na Wikimon","https://wikimon.net/Digimon_Adventure_-_Episode_02")}</div>
       <h3>O vínculo em Digimon Beatbreak</h3><p>O diretor Hiroaki Miyamoto descreve Gekkomon como expressão de impulsos que Tomoro guardava. Essa leitura do parceiro inspirou as perguntas sobre o que você gostaria de receber de outra criatura. As situações do questionário foram escritas para o teste.</p><div class="source-links">${externo("Entrevista oficial da Toei","https://www.toei-anim.co.jp/tv/digimon_beatbreak/special/interview/03/")}</div>
       <h3>Referências visuais</h3><p>A consulta por espécie se inspira no Digimon Web e a interface de jogo no portal de Digimon Story Time Stranger. As ilustrações identificadas como oficiais são carregadas dos guias oficiais de Digimon e Appmon. A ficha de cada espécie identifica a fonte.</p><div class="source-links">${externo("Digimon Web","https://digimon.net/reference/")}${externo("Digimon Story Time Stranger","https://digimonstory-ts.bn-ent.net/")}</div></section></article>`;
   }
   function imagensDoCatalogo() {
-    const especiais = acervo.filter(d => !d.arte);
-    return `<section class="wrap page-body">${cabecalho("Galeria","Imagens do catálogo","Oito espécies usam imagens de jogos ou ilustrações documentadas na Wikimon. Gugumon e Jumpplusmon aparecem com o ícone do site até localizarmos um retrato.")}
-      <div class="deck gallery-pending">${especiais.map(d=>`<article class="card">${imagem(d)}<div class="card-body"><h3>${h(d.nome)}</h3><p>${d.proposta?h(d.proposta.descricao):"Registro do Appli Drive. Ainda sem arte localizada."}</p>
-      <div class="source-links">${d.proposta?externo("Examinar a imagem",d.proposta.fonte):externo("Ver o registro",d.wiki)}</div></div></article>`).join("")}</div>
+    const especiais = acervo.filter(d => d.proposta);
+    return `<section class="wrap page-body">${cabecalho("Galeria","Imagens do catálogo","Oito espécies usam imagens de jogos ou ilustrações documentadas na Wikimon.")}
+      <div class="deck gallery-pending">${especiais.map(d=>`<article class="card">${imagem(d)}<div class="card-body"><h3>${h(d.nome)}</h3><p>${h(d.proposta.descricao)}</p>
+      <div class="source-links">${externo("Examinar a imagem",d.proposta.fonte)}</div></div></article>`).join("")}</div>
       <div class="actions"><a class="link" href="#catalogo">Ver todo o catálogo</a></div></section>`;
   }
   function imagensProntas() {
@@ -288,7 +283,7 @@
   }
   function render() {
     const [rota="", id="", de=""] = location.hash.slice(1).split("/");
-    let tipo=rota||"inicio", conteudo="", listaModo="", titulo="Seu parceiro Digimon";
+    let tipo=rota||"inicio", conteudo="", listaModo="", titulo="Com quem você vai criar um Link?";
     if (tipo==="conteudo") tipo="inicio";
     if (tipo==="teste"&&estado.completo) tipo="encontros";
     if (["resultado","meu","encontros","afinidades","pistas"].includes(tipo)&&!estado.completo) tipo="teste";
